@@ -7,15 +7,15 @@
 **Open 212 file formats — documents, code, PDF, EPUB, images, 3D models, archives, audio and video — entirely in your browser.**
 **No uploads. No accounts. Works offline.**
 
-[Open the Live App](https://ishaanrussel.github.io/universal-viewer/) · [Report a Bug](https://github.com/IshaanRussel/universal-viewer/issues) · [Request a Feature](https://github.com/IshaanRussel/universal-viewer/issues) · [MIT License](LICENSE)
+[Open the Live App](https://ishaanrussel.github.io/universal-viewer/) · [Universal Viewer Lite](https://ishaanrussel.github.io/lite-viewer/) · [Report a Bug](https://github.com/IshaanRussel/universal-viewer/issues) · [Request a Feature](https://github.com/IshaanRussel/universal-viewer/issues) · [View License](LICENSE)
 
 ![Version](https://img.shields.io/badge/version-v8.8.4-4f46e5)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-proprietary-red)
 ![Formats](https://img.shields.io/badge/formats-212-blue)
 ![Code languages](https://img.shields.io/badge/code_languages-32-0ea5e9)
 ![Uploads](https://img.shields.io/badge/uploads-0-success)
 ![Offline](https://img.shields.io/badge/offline-100%25-black)
-![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff6d00)
+![Source](https://img.shields.io/badge/source-view--only-ff6d00)
 
 </div>
 
@@ -31,6 +31,7 @@
 - [Keyboard and Touch Reference](#keyboard-and-touch-reference)
 - [Privacy and Security](#privacy-and-security)
 - [Architecture](#architecture)
+- [Universal Viewer Lite](#universal-viewer-lite)
 - [Getting Started](#getting-started)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
@@ -54,7 +55,7 @@ The entire application — markup, styles, logic, and most format engines — sh
 | **Code languages** | 32, with syntax highlighting — 4 run live in a sandbox |
 | **Files uploaded** | 0 — all processing is local |
 | **Network needed** | None for core viewing; optional features are consent-gated |
-| **License** | MIT — free and open source |
+| **License** | Proprietary — source available for viewing and evaluation only |
 
 ---
 
@@ -270,9 +271,79 @@ Heavy or rarely needed engines are **not** inlined. They are fetched on demand, 
 universal-viewer/
 ├── index.html    # The entire application (HTML + CSS + JS + format engines)
 ├── logo.png      # App icon / favicon
-├── LICENSE       # MIT License
+├── LICENSE       # Proprietary license — all rights reserved
 └── README.md     # This file
 ```
+
+---
+
+## Universal Viewer Lite
+
+**Universal Viewer Lite** (also called **Lite Viewer**) is a companion project to Universal Viewer: a stripped-down, single-page browser viewer for documents, media and more, built for people who want the essentials without the full ~6 MB file.
+
+- **Website:** [ishaanrussel.github.io/lite-viewer](https://ishaanrussel.github.io/lite-viewer/)
+- **Repository:** [github.com/IshaanRussel/lite-viewer](https://github.com/IshaanRussel/lite-viewer)
+
+| | |
+|---|---|
+| **Current version** | 1.0.3 |
+| **HTML size** | 40,431 bytes (about 39.5 KiB), excluding the 3,883-byte favicon and CDN resources |
+| **File size limit** | 500 MiB per file; actual limits also depend on browser memory and the format |
+| **Formats** | A narrower set than Universal Viewer — see the table below |
+
+### Lite: getting started
+
+1. Download `index.html` and `logo.png` into the same folder and open the HTML file in a modern browser, or host both files on a static site such as GitHub Pages.
+2. Choose or drop one or more files. Files open in tabs.
+3. Use **Add files** to open more, or select multiple audio files to create a local playlist.
+
+An internet connection is required to fetch format-specific libraries and web fonts. CDN failures can prevent some formats from opening. Files are read in your browser; the app does not upload them. CDN providers receive normal requests for libraries and fonts, including your IP address. Avoid opening sensitive files in untrusted or modified copies of the site.
+
+### Lite: features
+
+- Continuous, lazy-rendered PDF scrolling with page navigation.
+- Read-only document, text, spreadsheet and media viewing.
+- Text-only PowerPoint slide previews.
+- Local audio playlist with previous and next controls.
+- Quick note using the pencil button, with `.txt` download; notes are not automatically saved.
+- Theatre mode, light and dark themes, and three font choices. Dark mode is the default for new visitors.
+- Unsupported formats are clearly identified instead of being opened as text or hex.
+
+### Lite: supported formats
+
+Support depends on the browser and installed media codecs. Some formats have intentionally limited previews.
+
+| Category | Extensions | Notes |
+|---|---|---|
+| PDF | `pdf` | Continuous scrolling and page navigation |
+| Word | `docx` | Converted to sanitized HTML; images and some formatting are omitted |
+| PowerPoint | `pptx` | Text only; layouts, images and animations are not reproduced |
+| Spreadsheets | `xlsx`, `xls`, `xlsb`, `ods` | Preview up to 2,000 rows and 100 columns per sheet |
+| Archives | `zip`, `7z`, `rar`, `tar`, `gz`, `tgz`, `bz2`, `xz` | Lists up to 2,000 entry names; no extraction. Encrypted archives are not supported. |
+| eBooks and comics | `epub`, `cbz` | EPUB is a sanitized text-first chapter preview; CBZ displays one image page at a time. |
+| 3D | `stl`, `obj`, `glb`, `gltf` | WebGL preview with orbit controls. GLTF must have embedded resources; external files and Draco compression are not supported. |
+| Markdown | `md`, `markdown` | Rendered as sanitized HTML; embedded images are omitted |
+| Images | `png`, `jpg`, `jpeg`, `gif`, `webp`, `bmp`, `avif`, `ico`, `apng` | Display depends on browser support; other `image/*` files may also work |
+| SVG | `svg` | Displayed as source text, not rendered as an image |
+| Audio | `mp3`, `wav`, `ogg`, `oga`, `opus`, `m4a`, `aac`, `flac`, `weba` | Browser codec support varies; other `audio/*` files may work, except `.mka` |
+| Video | `mp4`, `webm`, `ogv`, `mov`, `m4v` | Browser codec support varies; other `video/*` files may work, except `.mkv` |
+| Text and source | `txt`, `csv`, `tsv`, `json`, `jsonl`, `xml`, `html`, `htm`, `css`, `js`, `jsx`, `ts`, `tsx`, `py`, `java`, `c`, `h`, `cpp`, `hpp`, `cs`, `go`, `rs`, `rb`, `php`, `sh`, `bash`, `yaml`, `yml`, `toml`, `ini`, `cfg`, `log`, `sql`, `diff`, `patch`, `r`, `swift`, `kt`, `lua`, `tex`, `srt`, `vtt`, `ics`, `vcf`, `m3u`, `m3u8`, `rtf` | Shown as plain text, not rendered or edited. Unlisted text extensions are marked unsupported. |
+
+MKV playback is intentionally not supported. Unknown formats are marked unsupported.
+
+### Lite: notes and limitations
+
+- This is a read-only viewer; the separate quick note creates a new text file.
+- A 500 MiB file can still exhaust memory or load slowly, especially when parsing a document or archive.
+- External libraries are pinned to specific versions in `index.html`. For libraries with integrity hashes, update the URL **and** its corresponding hash together, then retest affected formats. ES modules, their transitive dependencies, the archive worker and WebAssembly, the PDF worker, and web fonts load separately and do not have browser-enforced SRI.
+- The Anthropic Serif option uses locally installed Tiempos when available, otherwise Source Serif 4.
+- The Lite build has a narrower format set than the original Universal Viewer.
+
+### Lite: deployment
+
+Put `index.html` and `logo.png` at the root of a GitHub repository and enable **Settings → Pages** for the desired branch. No build step or backend is required.
+
+> Lite Viewer is a separate project with its own repository and license — see [its repository](https://github.com/IshaanRussel/lite-viewer) for details.
 
 ---
 
@@ -290,11 +361,11 @@ cd universal-viewer
 # then simply open index.html in your browser
 ```
 
-No build step, no dependencies to install. Note that Spotify sign-in requires the app to be served over `http(s)` (Spotify does not allow `file://` redirect URIs) — a quick `python3 -m http.server` in the repo folder is enough for local testing.
+No build step, no dependencies to install. Cloning and running a local copy is fine for **inspection and evaluation** — publishing, distributing or hosting that copy is not permitted under the license (see [License](#license)). Note that Spotify sign-in requires the app to be served over `http(s)` (Spotify does not allow `file://` redirect URIs) — a quick `python3 -m http.server` in the repo folder is enough for local testing.
 
-### Self-host it
+### Hosting and redistribution
 
-Deploy the files to any static host — GitHub Pages, Netlify, Cloudflare Pages, or a plain web server. There is nothing to configure.
+The app is officially served at [ishaanrussel.github.io/universal-viewer](https://ishaanrussel.github.io/universal-viewer/). **Hosting, deploying, mirroring or redistributing Universal Viewer — in whole or in part — requires prior written permission** from the copyright holder. If you would like to host it somewhere else, contact Ishaan first.
 
 ---
 
@@ -307,18 +378,27 @@ Deploy the files to any static host — GitHub Pages, Netlify, Cloudflare Pages,
 
 ## Contributing
 
-Contributions are welcome — this project is MIT-licensed and built in the open.
+Universal Viewer is **proprietary software** — it is no longer open source, so the source may be viewed and evaluated but not copied, modified or redistributed without permission. That said, feedback is genuinely welcome:
 
-1. Fork the repository and create your branch from `main`.
-2. Make your changes — remember the whole app lives in `index.html`, and all CDN dependencies must stay **version-pinned with SRI hashes**.
-3. Test on both desktop and mobile viewports.
-4. Open a [pull request](https://github.com/IshaanRussel/universal-viewer/pulls) — or [open an issue](https://github.com/IshaanRussel/universal-viewer/issues) for bugs and format requests first.
+1. **Bugs and format requests** — please [open an issue](https://github.com/IshaanRussel/universal-viewer/issues) with steps to reproduce (or a sample file, if you can share one).
+2. **Feature suggestions and general feedback** — issues are the best place for those too.
+3. **Code changes** — unsolicited pull requests cannot be accepted, since merging them would mean copying third-party code into the project. If you would like to contribute code, contact the copyright holder first to agree terms in writing.
+
+If you are submitting a bug report, mentioning your browser, OS and the file type involved makes it much faster to fix.
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE). You are free to use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software.
+**Universal Viewer is proprietary software. Copyright © 2026 Ishaan Russel. All rights reserved.**
+
+The software and its associated source code, design and documentation (the "Software") are the exclusive proprietary property of Ishaan Russel.
+
+**You may view the Software strictly for inspection and evaluation purposes.** No permission is granted to any person or entity to copy, reproduce, modify, merge, publish, distribute, host, deploy, sublicense, sell, or create derivative works from the Software, in whole or in part, without prior written permission from the copyright holder.
+
+The Software is provided **"as is"**, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the copyright holder be liable for any claim, damages, or other liability arising from or in connection with the Software or the use thereof.
+
+The full text is in [LICENSE](LICENSE). For licensing or permission inquiries — including hosting, commercial use, or other uses not covered above — contact the copyright holder directly via [GitHub](https://github.com/IshaanRussel).
 
 ---
 
